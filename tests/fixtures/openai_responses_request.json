@@ -1,0 +1,67 @@
+{
+  "model": "gpt-4o-mini",
+  "instructions": "You are helpful.",
+  "input": [
+    {
+      "role": "user",
+      "content": [
+        {"type": "input_text", "text": "What is the weather in SF?"},
+        {"type": "input_image", "image_url": "https://example.com/sf.jpg"}
+      ]
+    },
+    {
+      "type": "reasoning",
+      "id": "rs_1",
+      "encrypted_content": "enc_abc123",
+      "summary": []
+    },
+    {
+      "type": "function_call",
+      "id": "fc_1",
+      "call_id": "call_1",
+      "name": "get_weather",
+      "arguments": "{\"city\":\"SF\"}",
+      "status": "completed"
+    },
+    {
+      "type": "function_call_output",
+      "call_id": "call_1",
+      "output": "Sunny, 70F"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "name": "get_weather",
+      "description": "Get current weather for a city",
+      "parameters": {
+        "type": "object",
+        "properties": {"city": {"type": "string"}},
+        "required": ["city"],
+        "additionalProperties": false
+      },
+      "strict": true
+    },
+    {"type": "web_search_preview"}
+  ],
+  "tool_choice": "auto",
+  "parallel_tool_calls": true,
+  "reasoning": {"effort": "medium", "summary": "auto"},
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "name": "weather_report",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {"summary": {"type": "string"}},
+        "required": ["summary"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "temperature": 0.7,
+  "max_output_tokens": 1024,
+  "store": false,
+  "stream": false
+}

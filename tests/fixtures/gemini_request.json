@@ -1,0 +1,49 @@
+{
+  "model": "gemini-2.5-pro",
+  "systemInstruction": {"parts": [{"text": "You are helpful."}]},
+  "contents": [
+    {
+      "role": "user",
+      "parts": [
+        {"text": "What is the weather in SF?"},
+        {"inlineData": {"mimeType": "image/jpeg", "data": "/9j/2wBD..."}}
+      ]
+    },
+    {
+      "role": "model",
+      "parts": [
+        {"thought": true, "text": "I should call the weather tool."},
+        {"functionCall": {"name": "get_weather", "args": {"city": "SF"}}, "thoughtSignature": "sig_gem123"}
+      ]
+    },
+    {
+      "role": "user",
+      "parts": [
+        {"functionResponse": {"name": "get_weather", "response": {"result": "Sunny, 70F"}}}
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "functionDeclarations": [
+        {
+          "name": "get_weather",
+          "description": "Get current weather for a city",
+          "parameters": {
+            "type": "object",
+            "properties": {"city": {"type": "string"}},
+            "required": ["city"]
+          }
+        }
+      ]
+    }
+  ],
+  "toolConfig": {"functionCallingConfig": {"mode": "AUTO"}},
+  "generationConfig": {
+    "temperature": 0.7,
+    "topP": 0.9,
+    "topK": 40,
+    "maxOutputTokens": 1024
+  },
+  "stream": false
+}
